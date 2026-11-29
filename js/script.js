@@ -38,3 +38,11 @@ function loading(state) {
   button.disabled = state
   submitButton.disabled = state
 }
+
+function handleClick() {
+  loading(true)
+  chirpsContainer.innerHTML = ""
+  fetchChirps()
+}
+
+button.addEventListener("click", handleClick)
