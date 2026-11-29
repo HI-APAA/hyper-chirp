@@ -21,3 +21,9 @@ function renderCard(chirp) {
             `
   return div
 }
+
+function renderChirps(chirps) {
+  chirps.forEach((chirp) => {
+    chirpsContainer.appendChild(renderCard(chirp))
+  })
+}
