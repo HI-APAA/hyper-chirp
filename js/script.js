@@ -2,7 +2,6 @@ const url = () => `https://hyperchirp.vercel.app/api/chirps`
 const chirpsContainer = document.querySelector(".chirps")
 const button = document.querySelector(".load-data")
 const loader = document.querySelector(".loader")
-const submitButton = document.querySelector("#chirp-form button[type='submit']")
 
 async function fetchChirps() {
   try {
@@ -34,9 +33,7 @@ function renderChirps(chirps) {
 
 function loading(state) {
   loader.style.opacity = state ? 1 : 0
-  submitButton.textContent = state ? "Loading..." : "Post chirp"
   button.disabled = state
-  submitButton.disabled = state
 }
 
 function handleClick() {
