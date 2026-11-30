@@ -18,10 +18,12 @@ function renderCard(chirp) {
   const { author_name, content, likes, id } = chirp
   const div = document.createElement("div")
   div.classList.add("chirp")
-  div.innerHTML = `
-            <h3>${author_name}</h3>
-            <p>${content}</p>    
-            `
+  const name = document.createElement("h3")
+  name.textContent = author_name
+  div.appendChild(name)
+  const text = document.createElement("p")
+  text.textContent = content
+  div.appendChild(text)
   return div
 }
 
