@@ -2,7 +2,6 @@ const url = () => `https://hyperchirp.vercel.app/api/chirps`
 const chirpsContainer = document.querySelector(".chirps")
 const button = document.querySelector(".load-data")
 const loader = document.querySelector(".loader")
-const submitButton = document.querySelector("#chirp-form button[type='submit']")
 
 async function fetchChirps() {
   try {
@@ -15,21 +14,23 @@ async function fetchChirps() {
     console.error(error)
   }
 }
-
-function renderCard (chirp) {
-    const {author_name, content, likes, id} = chirp;
-    const div = document.createElement('div');
-    div.classList.add('chirp')
-    div.innerHTML = `
-            <h3>${author_name}</h3>
-            <p>${content}</p>    
-            `;
-    const likeButton = document.createElement('button');
-    likeButton.dataset.id = id;
-    likeButton.classList.add('like-button');
-    likeButton.textContent = `♡ ${likes}`;
-    div.append(likeButton);
-    return div;
+function renderCard(chirp) {
+  const { author_name, content, likes, id } = chirp
+  const div = document.createElement("div")
+  div.classList.add("chirp")
+  const name = document.createElement("h3")
+  name.textContent = author_name
+  div.appendChild(name)
+  const text = document.createElement("p")
+  text.textContent = content
+  div.appendChild(text)
+  const likeButton = document.createElement('button');
+  likeButton.dataset.id = id;
+  likeButton.classList.add('like-button');
+  likeButton.textContent = `♡ ${likes}`;
+  div.append(likeButton);
+    
+  return div
 }
 
 function renderLikes() {
@@ -82,9 +83,7 @@ async function likePost(id, like) {
 
 function loading(state) {
   loader.style.opacity = state ? 1 : 0
-  submitButton.textContent = state ? "Loading..." : "Post chirp"
   button.disabled = state
-  submitButton.disabled = state
 }
 
 function handleClick() {
