@@ -10,7 +10,7 @@
     <title>APAA</title>
   </head>
   <body>
-    <main>
+    <main class="page__main">
       <form id="chirp-form" class="post-form">
         <div class="post-form__card">
           <div class="field">
@@ -41,12 +41,14 @@
               <span class="field__counter">0/280</span>
             </div>
             <span class="field__error">
-              <span class="field__error-icon">! </span>Please write a
+              <span class="field__error-icon">! <span>Please write a
               message.</span
             >
           </div>
           <div class="field tag-field">
-            <label for="tag" class="field__label">Tag</label>
+            <label for="tag" class="field__label">Tag
+              <span class="field__optional">Optonal</span>
+            </label>
             <input
               id="tag"
               class="field__input"
@@ -54,10 +56,23 @@
               name="tag"
               placeholder="FED28"
             />
+            <div class="tag-suggestions">
+              <span class="tag-suggestions__label">Popular:</span>
+
+             <button type="button" class="tag">#winter market</button>
+             <button type="button" class="tag">#science fair</button>
+             <button type="button" class="tag">#coding club</button>
+             <button type="button" class="tag">#lost and found</button>
+            </div>
           </div>
           <div class="post-form__footer">
-            <div class="checkbox">
-              <label for="is_anonymous">Anonymous?</label>
+            <div class="checkbox__text checkbox">
+              <label class="checkbox__label" for="is_anonymous"
+                >Post Anonymously?</label
+              >
+              <span class="checkbox__help">
+                Your name and photo will be hidden.
+              </span>
               <input
                 id="is_anonymous"
                 class="checkbox__input"
@@ -65,13 +80,12 @@
                 name="is_anonymous"
               />
             </div>
+            </div>
           </div>
         </div>
-        <div class="post-form">
-          <button class="post-form__mobile-submit" type="submit">
-            Post APAA
-          </button>
-        </div>
+        <button class="button button--primary post-form__mobile-submit" type="submit">
+          <img src="assets/icons/plus.svg"> Post APAA
+        </button>
       </form>
 
       <footer>
