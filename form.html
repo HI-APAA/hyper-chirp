@@ -10,29 +10,112 @@
     <title>APAA</title>
   </head>
   <body>
-    <main>
-      <form id="chirp-form">
-        <label for="name">Name</label>
-        <input
-          id="name"
-          type="text"
-          placeholder="Your name"
-          name="author_name"
-        />
-        <label for="content">Content</label>
-        <textarea
-          id="content"
-          placeholder="Write your message"
-          name="content"
-          maxlength="280"
-          required
-        ></textarea>
-        <label for="tag">Tag</label>
-        <input type="text" name="tag" placeholder="FED28" />
-        <label for="is_anonymous">Anonymous?</label>
-        <input type="checkbox" name="is_anonymous" />
-        <button type="submit">Post chirp</button>
+    <main class="page__main">
+      <form id="chirp-form" class="post-form">
+        <div class="post-form__card">
+          <div class="field">
+            <label for="name" class="field__label">Name</label>
+            <input
+              id="name"
+              class="field__input"
+              type="text"
+              placeholder="Your name"
+              name="author_name"
+            />
+            <span class="field__error">
+              <span class="field__error-icon">!</span>
+              Please enter your name.
+            </span>
+          </div>
+          <div class="field">
+            <label for="content" class="field__label">Content</label>
+            <div class="field__textarea">
+              <textarea
+                id="content"
+                class="field__textarea-input"
+                placeholder="Write your message"
+                name="content"
+                maxlength="280"
+                required
+              ></textarea>
+              <span class="field__counter">0/280</span>
+            </div>
+            <span class="field__error">
+              <span class="field__error-icon">! <span>Please write a
+              message.</span
+            >
+          </div>
+          <div class="field tag-field">
+            <label for="tag" class="field__label">Tag
+              <span class="field__optional">Optonal</span>
+            </label>
+            <input
+              id="tag"
+              class="field__input"
+              type="text"
+              name="tag"
+              placeholder="FED28"
+            />
+            <div class="tag-suggestions">
+              <span class="tag-suggestions__label">Popular:</span>
+
+             <button type="button" class="tag">#winter market</button>
+             <button type="button" class="tag">#science fair</button>
+             <button type="button" class="tag">#coding club</button>
+             <button type="button" class="tag">#lost and found</button>
+            </div>
+          </div>
+          <div class="checkbox post-form__footer">
+            <input
+              id="is_anonymous"
+              class="checkbox__input"
+              type="checkbox"
+              name="is_anonymous"
+            />
+          
+            <div class="checkbox__text">
+              <label class="checkbox__label" for="is_anonymous">
+                Post Anonymously?
+              </label>
+          
+              <span class="checkbox__help">
+                Your name and photo will be hidden.
+              </span>
+            </div>
+          </div>
+            </div>
+            <div class="post-form__actions"></div>
+        
+            <!-- Desktop submit button -->
+      <div class="post-form__actions">
+        <button
+          type="submit"
+          class="button button--primary post-form__submit"
+        >
+          <img src="assets/icons/plus.svg" alt="" />
+          Post APAA
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile submit button: OUTSIDE the card -->
+  <button
+    class="button button--primary post-form__mobile-submit"
+    type="submit"
+  >
+    <img src="assets/icons/plus.svg" alt="" />
+    Post APAA
+  </button>
+
+</form>
+          </div>
+        
+        </div>
       </form>
+
       <footer>
         <nav class="tab-bar">
           <ul class="tab-bar__list">

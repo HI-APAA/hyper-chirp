@@ -4,7 +4,6 @@
    Load base.css first (it has the colors and fonts).
    ================================================================ */
 
-
 /* ---------- 1. Page title "New chirp" (desktop only) ---------- */
 /* On the phone the back button is in the header instead. */
 
@@ -44,7 +43,6 @@
     height: 45px;
   }
 }
-
 
 /* ---------- 2. Form ---------- */
 /* Phone:   card with the fields, big "Post APAA" button under the card.
@@ -124,7 +122,6 @@
     display: none;
   }
 }
-
 
 /* ---------- 3. Field (label + box + small text) ---------- */
 
@@ -215,7 +212,6 @@
   font-size: 13px;
 }
 
-
 /* ---------- 4. Message box (text area + "0/280") ---------- */
 /* The outer box draws the border. The text area inside has no border. */
 
@@ -280,7 +276,6 @@
   }
 }
 
-
 /* ---------- 5. Wrong input (add .is-invalid to .field in JavaScript) ---------- */
 
 .field.is-invalid .field__input,
@@ -292,7 +287,6 @@
 .field.is-invalid .field__error {
   display: flex;
 }
-
 
 /* ---------- 6. Tag field ("Popular: #tag #tag") ---------- */
 
@@ -326,7 +320,6 @@
     gap: 8px;
   }
 }
-
 
 /* ---------- 7. Checkbox and radio button ---------- */
 /* "appearance: none" removes the browser look so we can draw our own.
@@ -419,4 +412,9 @@
   margin-bottom: 6px;
   font-family: var(--font-vt323);
   font-size: 18px;
+}
+@media (max-width: 1199px) {
+  .page__main {
+    padding-top: 120px;
+  }
 }
