@@ -3,7 +3,7 @@ const chirpsContainer = document.querySelector(".chirps")
 const button = document.querySelector(".load-data")
 const loader = document.querySelector(".loader")
 const form = document.querySelector("#chirp-form");
-const submitButton = form.querySelector("button");
+const submitButton = form.querySelectorAll("#submit-button");
 
 async function postChirp(payload) {
 	try {
@@ -117,9 +117,12 @@ async function likePost(id, like) {
 
 function loading(state) {
 	loader.style.opacity = state ? 1 : 0;
-	submitButton.textContent = state ? "Loading..." : "Post chirp";
-	button.disabled = state;
-	submitButton.disabled = state;
+    submitButton.forEach(button => {
+        button.textContent = state ? "Loading..." : "Post chirp";
+        button.disabled = state;
+    })
+    button.disabled = state;
+	
 }
 
 function handleClick() {
