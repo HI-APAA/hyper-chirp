@@ -115,10 +115,9 @@ async function likePost(id, like) {
 
 function loading(state) {
     if (submitButton) {
-    submitButton.forEach(button => {
+        submitButton.forEach(button => {
         button.disabled = state;
-        loadButton.textContent = state ? "Loading..." : "Post APAA";
-
+        button.textContent = state ? "Loading..." : "Post APAA";
     })
     };
     if (loadButton) {
