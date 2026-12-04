@@ -1,9 +1,8 @@
 const url = () => `https://hyperchirp.vercel.app/api/chirps`
 const chirpsContainer = document.querySelector(".chirps")
-const button = document.querySelector(".load-data")
-const loader = document.querySelector(".loader")
+const loadButton = document.querySelector(".load-data")
 const form = document.querySelector("#chirp-form");
-const submitButton = form.querySelectorAll("#submit-button");
+const submitButton = form.querySelectorAll(".submit-button");
 
 async function postChirp(payload) {
 	try {
@@ -64,7 +63,7 @@ function renderCard(chirp) {
   likeButton.textContent = `♡ ${likes}`;
   div.append(likeButton);
     
-  return div
+  return div;
 }
 
 function renderLikes() {
@@ -76,8 +75,8 @@ function renderLikes() {
         if (likedPost) {
             like.classList.add(...likedPost.classList);
             like.disabled = true;
+            like.textContent = like.textContent.replace(/^♡/, "♥︎"); 
         }
-
         like.addEventListener('click', () => {
             likePost(like.dataset.id, like); // runs the likePost function on the specific id and like that are associated with the button click 
         });
@@ -87,8 +86,8 @@ function renderLikes() {
 function renderChirps (chirps) {
     chirps.forEach(chirp => {
         chirpsContainer.appendChild(renderCard(chirp))
-    })
-    renderLikes()
+    });
+    renderLikes();
 }
 
 async function likePost(id, like) {
@@ -99,8 +98,7 @@ async function likePost(id, like) {
         }
     )
     if (!response.ok) throw new Error ("http", response.status);
-    const postObject = await response.json();
-    like.textContent = `♥︎ ${postObject.likes}`;
+    like.textContent = like.textContent.replace(/^♡/, "♥︎");
     like.classList.add('liked');
     like.disabled = true;
     const likedPosts = JSON.parse(localStorage.getItem('liked-posts') || '{}');
@@ -116,19 +114,29 @@ async function likePost(id, like) {
 }
 
 function loading(state) {
-	loader.style.opacity = state ? 1 : 0;
+    if (submitButton) {
     submitButton.forEach(button => {
-        button.textContent = state ? "Loading..." : "Post chirp";
         button.disabled = state;
+        loadButton.textContent = state ? "Loading..." : "Post APAA";
+
     })
-    button.disabled = state;
-	
-}
+    };
+    if (loadButton) {
+        loadButton.disabled = state;
+        loadButton.textContent = state ? "Loading..." : "Load APAAs";
+    };
+    };
+
 
 function handleClick() {
-  loading(true)
-  chirpsContainer.innerHTML = ""
-  fetchChirps()
+  loading(true);
+  while (chirpsContainer.hasChildNodes()) {chirpsContainer.removeChild(chirpsContainer.firstChild);}
+  fetchChirps();
 }
 
-button.addEventListener("click", handleClick)
+function handleSubmit() {
+    loading(false);
+    form.reset();
+}
+
+if (loadButton) {loadButton.addEventListener("click", handleClick)};
