@@ -99,6 +99,7 @@ function renderLikes() {
     if (likedPost) {
       like.classList.add(...likedPost.classList)
       like.disabled = true
+      like.classList.add("is-active")
       like.textContent = like.textContent.replace(/^♡/, "♥︎")
     }
     like.addEventListener("click", () => {
@@ -120,8 +121,11 @@ async function likePost(id, like) {
       method: "POST",
     })
     if (!response.ok) throw new Error("http", response.status)
-    like.textContent = like.textContent.replace(/^♡/, "♥︎")
-    like.classList.add("liked")
+    const data = await response.json()
+    const { likes } = data
+    // like.textContent = like.textContent.replace(/^♡/, "♥︎")
+    like.textContent = `♥︎ ${likes}`
+    like.classList.add("liked", "is-active")
     like.disabled = true
     const likedPosts = JSON.parse(localStorage.getItem("liked-posts") || "{}")
     likedPosts[like.dataset.id] = {
