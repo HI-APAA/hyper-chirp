@@ -2,7 +2,7 @@ const url = () => `https://hyperchirp.vercel.app/api/chirps`
 const chirpsContainer = document.querySelector(".chirps")
 const loadButton = document.querySelector(".load-data")
 const form = document.querySelector("#chirp-form");
-const submitButton = form.querySelectorAll(".submit-button");
+const submitButton = form?.querySelectorAll(".submit-button") ?? [];
 
 async function postChirp(payload) {
 	try {
@@ -23,7 +23,7 @@ async function postChirp(payload) {
 	}
 }
 
-form.addEventListener("submit", (event) => {
+form?.addEventListener("submit", (event) => {
 	event.preventDefault();
 	const formData = new FormData(form);
 	const payload = {
@@ -135,7 +135,7 @@ function handleClick() {
 
 function handleSubmit() {
     loading(false);
-    form.reset();
+    form?.reset();
 }
 
 if (loadButton) {loadButton.addEventListener("click", handleClick)};
