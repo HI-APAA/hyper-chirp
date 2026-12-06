@@ -78,7 +78,11 @@ function renderCard(chirp) {
   div.appendChild(text)
   const chirpTag = document.createElement("tag")
   chirpTag.textContent = tag
-  chirpTag.classList.add("tag")
+  console.log(tag)
+  if (tag != null) {
+    chirpTag.classList.add("tag")
+  }
+
   div.appendChild(chirpTag)
 
   const likeButton = document.createElement("button")
