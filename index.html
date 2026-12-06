@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -6,32 +6,78 @@
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/feed.css" />
     <script type="module" src="js\script.js" defer></script>
-
-    <title>APAA</title>
   </head>
+  <title>APAA</title>
   <body>
-    <main>
-      <header></header>
-      <h1 id="title">APAA</h1>
+    <main id="feed-root" class="page__main page">
+      
+      <header id="header" class="site-header">
+        <a class="site-header__logo" href="feed.html">
+          <img
+            class="site-header__logo-img"
+            src="assets/img/logo-apaa.svg"
+            alt="APAA"
+          />
+        </a>
 
-      <form id="chirp-form" style="display: flex; flex-direction: column; width: 400px;">
+        <nav class="site-header__nav side-nav">
+          <ul class="side-nav__list">
+            <li>
+              <a class="side-nav__link is-active" href="feed.html">Home</a>
+            </li>
+            <li><a class="side-nav__link" href="#search">Search</a></li>
+            <li>
+              <a class="side-nav__link" href="#notifications">Notifications</a>
+            </li>
+            <li>
+              <a class="side-nav__link" href="#messages"
+                ><img
+                  class="icon icon--nav"
+                  src="assets/icons/messages.svg"
+                  alt=""
+                />
+                Messages</a
+              >
+            </li>
+            <li>
+              <a class="side-nav__link" href="#profile"
+                ><img
+                  class="icon icon--nav"
+                  src="assets/icons/profile.svg"
+                  alt=""
+                />
+                Profile</a
+              >
+            </li>
+          </ul>
+        </nav>
 
-        <label for="name">Name</label>
-        <input id="name" type="text" placeholder="Your name" name="author_name">
+        <a class="site-header__cta button button--primary" href="form.html"
+          >+ Post APAA</a
+        >
 
-        <label for="content">Content</label>
-        <textarea id="content" placeholder="Write your message" name="content" maxlength="280" required></textarea>
+        <div class="site-header__user user-chip">
+          <img
+            class="user-chip__avatar"
+            src="assets/img/avatar-default.svg"
+            alt=""
+          />
+          <div class="user-chip__text">
+            <span class="user-chip__name">Mia Schneider</span>
+            <span class="user-chip__meta">@mia.s</span>
+          </div>
+        </div>
+        <a
+          class="site-header__inbox icon-button"
+          href="#messages"
+          aria-label="Messages, 2 unread"
+        >
+          <img class="icon icon--nav" src="assets/icons/messages.svg" alt="" />
+          <img class="unread-dot" src="assets/icons/unread.svg" alt="" />
+        </a>
+      </header>
 
-        <label for="tag">Tag</label>
-        <input type="text" name="tag" placeholder="FED28">
-
-        <label for="is_anonymous">Anonymous?</label>
-        <input type="checkbox" name="is_anonymous">
-
-        <button type="submit">Post chirp</button>
-      </form>
-
-      <div class="container">
+      <div class="container feed">
         <div class="chirps">
         </div>
         <button id="load-button" class="load-data">Load APAAs</button>
