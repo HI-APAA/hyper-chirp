@@ -148,7 +148,7 @@ function loading(state) {
   if (loadButton) {
     loadButton.disabled = state
     loadButton.innerHTML = state
-      ? `<assets/img/Loading.svg>`
+      ? `<img src="assets/icons/Loading.svg"/>`
       : `<img src="assets/icons/asterisk.svg"/>`
   }
 }
