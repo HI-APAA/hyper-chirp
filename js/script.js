@@ -201,3 +201,4 @@ function handleSubmit() {
 if (loadButton) {
   loadButton.addEventListener("click", handleClick)
 }
+fetchChirps()
