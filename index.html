@@ -44,20 +44,50 @@
             <button type="submit">Choose name</button>
         </form>
       </div>
-
-    <div id="change-name-popup" class="popup">
-        <h2>Change your name</h2>
-        <p class="popup-text">Enter your new name below</p>
-        <form id="change-name" class="name-input" style="display: flex; flex-direction: column; width: 400px;">
-            <label for="name">Name</label>
-            <input class="name" type="text" placeholder="Your name" name="author_name">
-            <button type="submit">Change name</button>
-        </form>
-        <button id="close-popup">Close</button>
+      <a
+        class="site-header__inbox icon-button"
+        href="#messages"
+        aria-label="Messages, 2 unread"
+      >
+        <img class="icon icon--nav" src="assets/icons/messages.svg" alt="" />
+        <img class="unread-dot" src="assets/icons/unread.svg" alt="" />
+      </a>
+    </header>
+    <main id="feed-root" class="page__main">
+      <div class="container">
+        <div class="chirps feed"></div>
+        <button id="load-button" class="fab">
+          <a href="form.html"><img src="assets/icons/asterisk.svg" /></a>
+        </button>
       </div>
 
     </main>
-    
+    <footer>
+      <nav class="tab-bar">
+        <ul class="tab-bar__list">
+          <li class="tab-bar__link">
+            <a href="index.html" class="tab-bar__link is-active"
+              ><img src="assets/icons/home.svg"
+            /></a>
+          </li>
+          <li class="tab-bar__link">
+            <a href="index.html"><img src="assets/icons/search.svg" /></a>
+          </li>
+          <button class="tab-bar__logo load-data">
+            <img
+              src="assets/img/monkey-lime.svg"
+              alt="Logo with the image of a monkey"
+            />
+          </button>
+          <li class="tab-bar__link">
+            <a href="index.html"><img src="assets/icons/profile.svg" /></a>
+          </li>
+          <li class="tab-bar__link">
+            <a href="form.html"><img src="assets/icons/compose.svg" /></a>
+          </li>
+        </ul>
+      </nav>
+    </footer>
   </body>
 
 </html>
