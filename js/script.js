@@ -85,11 +85,39 @@ function renderCard(chirp) {
 
   div.appendChild(chirpTag)
 
+  const divider = document.createElement("hr")
+  divider.classList.add("divider")
+  div.appendChild(divider)
+
+  const postActions = document.createElement("div")
+  postActions.classList.add("post-actions")
+  div.appendChild(postActions)
+
   const likeButton = document.createElement("button")
   likeButton.dataset.id = id
   likeButton.classList.add("like-button", "post-action")
   likeButton.textContent = `♡ ${likes}`
-  div.append(likeButton)
+  postActions.append(likeButton)
+
+  const commentIcon = document.createElement("img")
+  commentIcon.src = "assets/icons/comment.svg"
+  commentIcon.alt = "Comment"
+
+  postActions.appendChild(commentIcon)
+
+  const saveIcon = document.createElement("img")
+  saveIcon.src = "assets/icons/save.svg"
+  saveIcon.alt = "save"
+
+  postActions.appendChild(saveIcon)
+
+  postActions.appendChild(commentIcon)
+
+  const rechirpIcon = document.createElement("img")
+  rechirpIcon.src = "assets/icons/rechirp.svg"
+  rechirpIcon.alt = "rechirp"
+
+  postActions.appendChild(rechirpIcon)
 
   return div
 }
