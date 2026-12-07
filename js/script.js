@@ -1,40 +1,40 @@
 const url = () => `https://hyperchirp.vercel.app/api/chirps`
 const chirpsContainer = document.querySelector(".chirps")
 const loadButton = document.querySelector(".load-data")
-const form = document.querySelector("#chirp-form");
-const submitButton = form?.querySelectorAll(".submit-button") ?? [];
+const form = document.querySelector("#chirp-form")
+const submitButton = form?.querySelectorAll(".submit-button") ?? []
 
 async function postChirp(payload) {
-	try {
-		const response = await fetch(url(), {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-			},
-			body: JSON.stringify(payload),
-		});
-		if (response.ok) {
-			const data = await response.json();
-			console.log(data);
-			handleSubmit();
-		}
-	} catch (error) {
-		console.error(error);
-	}
+  try {
+    const response = await fetch(url(), {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    })
+    if (response.ok) {
+      const data = await response.json()
+      console.log(data)
+      handleSubmit()
+    }
+  } catch (error) {
+    console.error(error)
+  }
 }
 
 form?.addEventListener("submit", (event) => {
-	event.preventDefault();
-	const formData = new FormData(form);
-	const payload = {
-		author_name: formData.get("author_name"),
-		content: formData.get("content"),
-		tag: formData.get("tag") || undefined,
-		is_anonymous: formData.has("is_anonymous"),
-	};
-	loading(true);
-	postChirp(payload);
-});
+  event.preventDefault()
+  const formData = new FormData(form)
+  const payload = {
+    author_name: formData.get("author_name"),
+    content: formData.get("content"),
+    tag: formData.get("tag") || undefined,
+    is_anonymous: formData.has("is_anonymous"),
+  }
+  loading(true)
+  postChirp(payload)
+})
 
 async function fetchChirps() {
   try {
@@ -48,94 +48,128 @@ async function fetchChirps() {
   }
 }
 function renderCard(chirp) {
-  const { author_name, content, likes, id } = chirp
+  const { author_name, content, likes, id, tag } = chirp
   const div = document.createElement("div")
-  div.classList.add("chirp")
+  div.classList.add(
+    "chirp",
+    "post-card",
+    "post-card__content",
+    "post-card__name-row",
+  )
+  const header = document.createElement("div")
+  header.classList.add("post-card__header")
+
+  const profileImage = document.createElement("img")
+  profileImage.src = "assets/img/avatar-default.svg"
+  profileImage.alt = "Profile picture"
+  profileImage.classList.add = ("profile-image", ".post-card__skeleton-avatar")
+  div.appendChild(profileImage)
+
   const name = document.createElement("h3")
+  name.classList.add("post-card__name")
   name.textContent = author_name
-  div.appendChild(name)
+
+  header.appendChild(name, profileImage)
+  div.appendChild(header)
+
   const text = document.createElement("p")
+  text.classList.add("post-card__text")
   text.textContent = content
   div.appendChild(text)
-  const likeButton = document.createElement('button');
-  likeButton.dataset.id = id;
-  likeButton.classList.add('like-button');
-  likeButton.textContent = `♡ ${likes}`;
-  div.append(likeButton);
-    
-  return div;
+  const chirpTag = document.createElement("tag")
+  chirpTag.textContent = tag
+  console.log(tag)
+  if (tag != null) {
+    chirpTag.classList.add("tag")
+  }
+
+  div.appendChild(chirpTag)
+
+  const likeButton = document.createElement("button")
+  likeButton.dataset.id = id
+  likeButton.classList.add("like-button", "post-action")
+  likeButton.textContent = `♡ ${likes}`
+  div.append(likeButton)
+
+  return div
 }
 
 function renderLikes() {
-    const likedPosts = JSON.parse(localStorage.getItem('liked-posts') || '{}');
+  const likedPosts = JSON.parse(localStorage.getItem("liked-posts") || "{}")
 
-    document.querySelectorAll('.like-button').forEach((like) => {
-        const likedPost = likedPosts[like.dataset.id];
+  document.querySelectorAll(".like-button").forEach((like) => {
+    const likedPost = likedPosts[like.dataset.id]
 
-        if (likedPost) {
-            like.classList.add(...likedPost.classList);
-            like.disabled = true;
-            like.textContent = like.textContent.replace(/^♡/, "♥︎"); 
-        }
-        like.addEventListener('click', () => {
-            likePost(like.dataset.id, like); // runs the likePost function on the specific id and like that are associated with the button click 
-        });
+    if (likedPost) {
+      like.classList.add(...likedPost.classList)
+      like.disabled = true
+      like.classList.add("is-active")
+      like.textContent = like.textContent.replace(/^♡/, "♥︎")
+    }
+    like.addEventListener("click", () => {
+      likePost(like.dataset.id, like) // runs the likePost function on the specific id and like that are associated with the button click
     })
+  })
 }
 
-function renderChirps (chirps) {
-    chirps.forEach(chirp => {
-        chirpsContainer.appendChild(renderCard(chirp))
-    });
-    renderLikes();
+function renderChirps(chirps) {
+  chirps.forEach((chirp) => {
+    chirpsContainer.appendChild(renderCard(chirp))
+  })
+  renderLikes()
 }
 
 async function likePost(id, like) {
-    try {
-        const response = await fetch(`${url()}/${id}/like`,
-        {
-            method: 'POST'
-        }
-    )
-    if (!response.ok) throw new Error ("http", response.status);
-    like.textContent = like.textContent.replace(/^♡/, "♥︎");
-    like.classList.add('liked');
-    like.disabled = true;
-    const likedPosts = JSON.parse(localStorage.getItem('liked-posts') || '{}');
+  try {
+    const response = await fetch(`${url()}/${id}/like`, {
+      method: "POST",
+    })
+    if (!response.ok) throw new Error("http", response.status)
+    const data = await response.json()
+    const { likes } = data
+    // like.textContent = like.textContent.replace(/^♡/, "♥︎")
+    like.textContent = `♥︎ ${likes}`
+    like.classList.add("liked", "is-active")
+    like.disabled = true
+    const likedPosts = JSON.parse(localStorage.getItem("liked-posts") || "{}")
     likedPosts[like.dataset.id] = {
-        id: like.dataset.id,
-        classList: [...like.classList]
-    };
-    localStorage.setItem('liked-posts', JSON.stringify(likedPosts));
-    
-    } catch (error) {
-        console.error(error);
-}
+      id: like.dataset.id,
+      classList: [...like.classList],
+    }
+    localStorage.setItem("liked-posts", JSON.stringify(likedPosts))
+  } catch (error) {
+    console.error(error)
+  }
 }
 
 function loading(state) {
-    if (submitButton) {
-        submitButton.forEach(button => {
-        button.disabled = state;
-        button.textContent = state ? "Loading..." : "Post APAA";
+  if (submitButton) {
+    submitButton.forEach((button) => {
+      button.disabled = state
+      button.textContent = state ? "Loading..." : "Post APAA"
     })
-    };
-    if (loadButton) {
-        loadButton.disabled = state;
-        loadButton.textContent = state ? "Loading..." : "Load APAAs";
-    };
-    };
-
+  }
+  if (loadButton) {
+    loadButton.disabled = state
+    loadButton.innerHTML = state
+      ? `<img src="assets/icons/Loading.svg"/>`
+      : `<img src="assets/icons/asterisk.svg"/>`
+  }
+}
 
 function handleClick() {
-  loading(true);
-  while (chirpsContainer.hasChildNodes()) {chirpsContainer.removeChild(chirpsContainer.firstChild);}
-  fetchChirps();
+  loading(true)
+  while (chirpsContainer.hasChildNodes()) {
+    chirpsContainer.removeChild(chirpsContainer.firstChild)
+  }
+  fetchChirps()
 }
 
 function handleSubmit() {
-    loading(false);
-    form?.reset();
+  loading(false)
+  form?.reset()
 }
 
-if (loadButton) {loadButton.addEventListener("click", handleClick)};
+if (loadButton) {
+  loadButton.addEventListener("click", handleClick)
+}
