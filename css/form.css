@@ -98,7 +98,7 @@
 @media (min-width: 1200px) {
   .post-form__card {
     gap: 20px;
-    min-height: 673px; /* card height in Figma */
+    min-height: min-content; /* card height in Figma */
     padding: 24px;
   }
 
@@ -415,6 +415,6 @@
 }
 @media (min-width: 768px) and (max-width: 1199px) {
   .page__main {
-    padding-top: 120px;
+    padding-top: 0px;
   }
 }
