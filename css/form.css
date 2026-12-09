@@ -98,7 +98,7 @@
 @media (min-width: 1200px) {
   .post-form__card {
     gap: 20px;
-    min-height: 673px; /* card height in Figma */
+    min-height: min-content; /* card height in Figma */
     padding: 24px;
   }
 
@@ -415,6 +415,28 @@
 }
 @media (min-width: 768px) and (max-width: 1199px) {
   .page__main {
-    padding-top: 120px;
+    padding-top: 0px;
   }
+}
+
+/* ---------- 8. Welcome pop-up ---------- */
+
+#welcome-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+#welcome-popup.is-hidden {
+  display: none;
+}
+
+#welcome-popup > .post-form__card {
+  width: 100%;
+  max-width: 480px;
 }

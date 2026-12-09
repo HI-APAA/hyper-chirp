@@ -3,6 +3,7 @@ const chirpsContainer = document.querySelector(".chirps")
 const loadButton = document.querySelector(".load-data")
 const form = document.querySelector("#chirp-form")
 const submitButton = form?.querySelectorAll(".submit-button") ?? []
+const nameInput = document.querySelectorAll('.name-input');
 
 async function postChirp(payload) {
   try {
@@ -26,8 +27,12 @@ async function postChirp(payload) {
 form?.addEventListener("submit", (event) => {
   event.preventDefault()
   const formData = new FormData(form)
-  const payload = {
-    author_name: formData.get("author_name"),
+    if (!String(JSON.parse(localStorage.getItem('username') || '{}').author_name || '').trim()) {
+        document.querySelector('#welcome-popup').classList.remove('hidden');
+        return;
+    }
+    const payload = {
+    author_name: String(JSON.parse(localStorage.getItem('username') || '{}').author_name).trim(),
     content: formData.get("content"),
     tag: formData.get("tag") || undefined,
     is_anonymous: formData.has("is_anonymous"),
@@ -196,9 +201,68 @@ function handleClick() {
 function handleSubmit() {
   loading(false)
   form?.reset()
+  window.location.href = "index.html"
 }
 
 if (loadButton) {
   loadButton.addEventListener("click", handleClick)
 }
+
+// Save name input to local storage and display it
+
+nameInput.forEach(nameInput => {
+    nameInput.addEventListener('submit', event => {
+        event.preventDefault();
+        const nameData = new FormData(event.currentTarget);
+        const username = {
+            author_name: String(nameData.get('author_name') || '').trim()
+        }
+        if (!username.author_name) {
+            return;
+        }
+    localStorage.setItem('username', JSON.stringify(username));
+    getUsernameFromLocalStorage();
+    if (event.currentTarget.id === 'choose-name') {
+    hideWelcomePopUp(username);
+    };
+})
+});
+
+function getUsernameFromLocalStorage() {
+    const username = JSON.parse(localStorage.getItem('username') || '{}');
+
+    nameInput.forEach(nameInput => {
+        if (nameInput.id !== 'choose-name') {
+            nameInput.elements.author_name.value = username.author_name || '';
+        }
+    });
+
+    displaySavedNameInDocument(username);
+}
+
+getUsernameFromLocalStorage();
+
+function displaySavedNameInDocument(username) {
+    if (!username?.author_name) {
+        return;
+    }
+    document.querySelectorAll(".user-chip__name").forEach((span) => {
+        span.textContent = username.author_name;
+    });
+    document.querySelectorAll(".user-chip__meta").forEach((span) => {
+        span.textContent = `@${username.author_name.toLowerCase().replace(/\s/g, "")}`;
+    });
+}
+
+function hideWelcomePopUp(username) {
+    const chooseNameInput = document.querySelector('#choose-name');
+    const welcomePopUp = document.querySelector('#welcome-popup')
+        if (chooseNameInput && username?.author_name) {
+            welcomePopUp.classList.add('is-hidden');
+    }
+}
+
+hideWelcomePopUp(JSON.parse(localStorage.getItem('username')));
+
+
 fetchChirps()
