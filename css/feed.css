@@ -6,6 +6,14 @@
   gap: 20px;
 }
 
+.search-results {
+  margin-top: 24px;
+}
+
+.search-error {
+  margin-top: 24px;
+}
+
 /* box above the list for error messages
      (add .is-hidden in JavaScript when there is no message) */
 .feed__status {

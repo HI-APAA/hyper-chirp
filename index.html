@@ -24,7 +24,7 @@
           <li>
             <a class="side-nav__link is-active" href="index.html">Home</a>
           </li>
-          <li><a class="side-nav__link" href="#search">Search</a></li>
+          <li><a class="side-nav__link" href="search.html">Search</a></li>
           <li>
             <a class="side-nav__link" href="#notifications">Notifications</a>
           </li>
@@ -94,6 +94,14 @@
     </div>
 
       <div class="container">
+      <div id="feed-error" class="feed__status is-hidden" aria-live="polite">
+        <div class="error-card" role="alert">
+          <p class="error-card__title"></p>
+          <hr class="divider divider--error">
+          <p class="error-card__message"></p>
+          <button class="error-card__retry tag" type="button">Try again</button>
+        </div>
+      </div>
         <div class="chirps feed"></div>
         <a href="form.html" id="load-button" class="fab" alt="create new post"
           ><img src="assets/icons/asterisk.svg"
@@ -109,7 +117,7 @@
             /></a>
           </li>
           <li class="tab-bar__link">
-            <a href="index.html"><img src="assets/icons/search.svg" /></a>
+            <a href="search.html"><img src="assets/icons/search.svg" /></a>
           </li>
           <button class="tab-bar__logo load-data">
             <img

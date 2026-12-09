@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/feed.css" />
+    <link rel="stylesheet" href="css/form.css" />
+    <script type="module" src="js/script.js" defer></script>
+
+    <title>APAA</title>
+  </head>
+  <body class="page">
+    <header id="header" class="site-header">
+      <a class="site-header__logo" href="index.html">
+        <img
+          class="site-header__logo-img"
+          src="assets/img/logo-apaa.svg"
+          alt="APAA"
+        />
+      </a>
+
+      <nav class="site-header__nav side-nav">
+        <ul class="side-nav__list">
+          <li>
+            <a class="side-nav__link is-active" href="index.html">Home</a>
+          </li>
+          <li><a class="side-nav__link" href="search.html">Search</a></li>
+          <li>
+            <a class="side-nav__link" href="#notifications">Notifications</a>
+          </li>
+          <li>
+            <a class="side-nav__link" href="#messages"
+              ><img
+                class="icon icon--nav"
+                src="assets/icons/messages.svg"
+                alt=""
+              />
+              Messages</a
+            >
+          </li>
+          <li>
+            <a class="side-nav__link" href="profile.html"
+              ><img
+                class="icon icon--nav"
+                src="assets/icons/profile.svg"
+                alt=""
+              />
+              Profile</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <a class="site-header__cta button button--primary" href="form.html"
+        >+ Post APAA</a
+      >
+
+      <div class="site-header__user user-chip">
+        <img
+          class="user-chip__avatar"
+          src="assets/img/avatar-default.svg"
+          alt=""
+        />
+        <div class="user-chip__text">
+          <span class="user-chip__name"></span>
+          <span class="user-chip__meta"></span>
+        </div>
+      </div>
+      <a
+        class="site-header__inbox icon-button"
+        href="#messages"
+        aria-label="Messages, 2 unread"
+      >
+        <img class="icon icon--nav" src="assets/icons/messages.svg" alt="" />
+        <img class="unread-dot" src="assets/icons/unread.svg" alt="" />
+      </a>
+    </header>
+    <main class="page__main">
+
+      <div id="welcome-popup" class="popup">
+        <div class="post-form__card">
+        <h2 class="page-title__heading">Welcome to APAA!</h2>
+        <p class="page-title__text">To start posting, please choose a name for yourself. You can change your name later, or make individual posts anonymous.</p>
+        <form id="choose-name" class="name-input post-form">
+            <div class="field"><label for="name" class="field__label">Username</label>
+              <input class="name field__input" type="text" placeholder="Your username" name="author_name" maxlength="25" required>
+              <span class="field__error">
+              <span class="field__error-icon">!</span>
+              Please enter your name.
+            </span>
+            </div>
+              <button type="submit" class="button button--primary post-form__submit">Choose username</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="post-form__card">
+          <h2 class="page-title__heading">Search</h2>
+        <form id="search" class="post-form" method="GET">
+          <div class="field">
+            <label for="search-term" class="field__label">Search</label>
+            <input id="search-term" class="search field__input" type="search" placeholder="Input search term" name="search" required>
+          </div>
+          <button type="submit" class="button button--primary post-form__submit">Search</button>
+        </form>
+    </div>
+    <div id="search-error" class="feed__status search-error is-hidden" aria-live="polite">
+      <div class="error-card" role="alert">
+        <p class="error-card__title"></p>
+        <hr class="divider divider--error">
+        <p class="error-card__message"></p>
+        <button class="error-card__close tag" type="button">Close</button>
+      </div>
+    </div>
+    <div class="chirps feed search-results"></div>
+
+    </main>
+
+    <footer>
+        <nav class="tab-bar">
+          <ul class="tab-bar__list">
+            <li class="tab-bar__link">
+              <a href="index.html"><img src="assets/icons/home.svg" /></a>
+            </li>
+            <li class="tab-bar__link">
+              <a href="search.html"><img src="assets/icons/search.svg" /></a>
+            </li>
+            <button class="tab-bar__logo">
+              <img
+                src="assets/img/monkey-lime.svg"
+                alt="Logo with the image of a monkey"
+              />
+            </button>
+            <li class="tab-bar__link">
+              <a href="profile.html"><img src="assets/icons/profile.svg" /></a>
+            </li>
+            <li class="tab-bar__link">
+              <a href="form.html"><img src="assets/icons/compose.svg" /></a>
+            </li>
+          </ul>
+        </nav>
+      </footer>
+  </body>
+</html>
+      
+      

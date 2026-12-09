@@ -539,7 +539,7 @@ button.tag:hover {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
   padding: 16px 16px 24px;
   border: 2.5px solid var(--lime);
   border-radius: 16px;
@@ -556,12 +556,13 @@ button.tag:hover {
 }
 
 .error-card__message {
-  padding: 8px 0 16px;
+  padding: 4px 0 8px;
   line-height: 18px;
   overflow-wrap: anywhere;
 }
 
-.error-card__close {
+.error-card__close,
+.error-card__retry {
   min-width: 120px;
   border-color: var(--error);
 }

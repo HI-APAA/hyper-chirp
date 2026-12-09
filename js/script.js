@@ -2,10 +2,17 @@ const url = () => `https://hyperchirp.vercel.app/api/chirps`
 const chirpsContainer = document.querySelector(".chirps")
 const loadButton = document.querySelector(".load-data")
 const form = document.querySelector("#chirp-form")
+const searchForm = document.querySelector("#search")
+const searchButton = searchForm?.querySelector(".post-form__submit")
+const searchError = document.querySelector("#search-error")
+const feedError = document.querySelector("#feed-error")
+const feedErrorRetryButton = feedError?.querySelector(".error-card__retry")
+const postError = document.querySelector("#post-error")
 const submitButton = form?.querySelectorAll(".submit-button") ?? []
 const nameInput = document.querySelectorAll('.name-input');
 
 async function postChirp(payload) {
+  postError?.classList.add("is-hidden")
   try {
     const response = await fetch(url(), {
       method: "POST",
@@ -14,13 +21,20 @@ async function postChirp(payload) {
       },
       body: JSON.stringify(payload),
     })
-    if (response.ok) {
-      const data = await response.json()
-      console.log(data)
-      handleSubmit()
-    }
+    if (!response.ok) throw new Error(`Post failed with HTTP ${response.status}`)
+    const data = await response.json()
+    console.log(data)
+    handleSubmit()
   } catch (error) {
     console.error(error)
+    if (postError) {
+      displayErrorCard(
+        postError,
+        "ERROR",
+        "Unable to post your chirp right now. Please try again.",
+      )
+    }
+    loading(false)
   }
 }
 
@@ -47,11 +61,79 @@ async function fetchChirps() {
     if (!response.ok) throw new Error("http", response.status)
     const chirps = await response.json()
     renderChirps(chirps)
-    loading(false)
+    feedError?.classList.add("is-hidden")
   } catch (error) {
     console.error(error)
+    if (feedError) {
+      displayErrorCard(
+        feedError,
+        "ERROR",
+        "Posts were unable to load. Please try again.",
+      )
+    }
+  } finally {
+    loading(false)
   }
 }
+
+async function searchChirps(searchTerm) {
+  const term = searchTerm.trim()
+  searchError.classList.add("is-hidden")
+  while (chirpsContainer.hasChildNodes()) {
+    chirpsContainer.removeChild(chirpsContainer.firstChild)
+  }
+  if (!term) return
+  loading(true)
+
+  try {
+    const searchUrl = `${url()}/search?search=${encodeURIComponent(term)}`
+    let response = await fetch(searchUrl, {
+      method: "GET",
+    })
+    if (response.status === 404) {
+      response = await fetch(`${url()}?search=${encodeURIComponent(term)}`, {
+        method: "GET",
+      })
+    }
+    if (response.ok) {
+      const chirps = await response.json()
+      if (!Array.isArray(chirps)) {
+        throw new Error("No search results found")
+      }
+      if (chirps.length === 0) {
+        displayErrorCard(searchError, "NO RESULTS", "No search results found.")
+        return
+      }
+      renderChirps(chirps)
+    } else {
+      throw new Error(`Search failed with HTTP ${response.status}`)
+    }
+  } catch (error) {
+    console.error(error)
+    displayErrorCard(searchError, "ERROR", "Unable to search right now. Please try again.")
+  } finally {
+    loading(false)
+  }
+}
+
+function displayErrorCard(errorCard, title, message) {
+  errorCard.querySelector(".error-card__title").textContent = title
+  errorCard.querySelector(".error-card__message").textContent = message
+  errorCard.classList.remove("is-hidden")
+}
+
+document.querySelectorAll(".error-card__close").forEach((button) => {
+  button.addEventListener("click", () => {
+    button.closest(".feed__status, .post-form__status")?.classList.add("is-hidden")
+  })
+})
+
+searchForm?.addEventListener("submit", (event) => {
+  event.preventDefault()
+  const formData = new FormData(searchForm)
+  searchChirps(String(formData.get("search") || ""))
+})
+
 function renderCard(chirp) {
   const { author_name, content, likes, id, tag } = chirp
   const div = document.createElement("div")
@@ -176,6 +258,13 @@ async function likePost(id, like) {
 }
 
 function loading(state) {
+  if (feedErrorRetryButton) {
+    feedErrorRetryButton.disabled = state
+  }
+  if (searchButton) {
+    searchButton.disabled = state
+    searchButton.textContent = state ? "Searching..." : "Search"
+  }
   if (submitButton) {
     submitButton.forEach((button) => {
       button.disabled = state
@@ -207,6 +296,8 @@ function handleSubmit() {
 if (loadButton) {
   loadButton.addEventListener("click", handleClick)
 }
+
+feedErrorRetryButton?.addEventListener("click", handleClick)
 
 // Save name input to local storage and display it
 
@@ -265,4 +356,6 @@ function hideWelcomePopUp(username) {
 hideWelcomePopUp(JSON.parse(localStorage.getItem('username')));
 
 
-fetchChirps()
+if (chirpsContainer && !searchForm) {
+  fetchChirps()
+}
