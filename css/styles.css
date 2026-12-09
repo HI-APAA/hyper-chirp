@@ -237,6 +237,7 @@ button.tag:hover {
   padding: 0 16px;
 }
 
+
 /* tablet: keep the content in the middle */
 @media (min-width: 768px) {
   .page__main {
@@ -635,3 +636,4 @@ select:focus-visible {
 .tab-bar a:focus-visible {
   outline-color: var(--cream);
 }
+
