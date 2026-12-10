@@ -56,14 +56,14 @@
       >
 
       <div class="site-header__user user-chip">
-        <img
+        <a href="profile.html"><img
           class="user-chip__avatar"
           src="assets/img/avatar-default.svg"
           alt=""
-        />
+        /></a>
         <div class="user-chip__text">
-          <span class="user-chip__name"></span>
-          <span class="user-chip__meta"></span>
+          <a href="profile.html"><span class="user-chip__name"></span></a>
+          <a href="profile.html"><span class="user-chip__meta"></span></a>
         </div>
       </div>
       <a
@@ -75,8 +75,7 @@
         <img class="unread-dot" src="assets/icons/unread.svg" alt="" />
       </a>
     </header>
-    <main class="page__main">
-
+    <main id="feed-root" class="page__main">
       <div id="welcome-popup" class="popup">
         <div class="post-form__card">
         <h2 class="page-title__heading">Welcome to APAA!</h2>
@@ -93,7 +92,7 @@
         </form>
       </div>
     </div>
-
+    
     <div id="change-name-popup" class="popup">
         <div class="post-form__card">
           <h2 class="page-title__heading">Change Username</h2>
@@ -122,17 +121,17 @@
             </li>
             <button class="tab-bar__logo">
               <img
-                src="assets/img/monkey-lime.svg"
-                alt="Logo with the image of a monkey"
-              />
-            </button>
-            <li class="tab-bar__link">
-              <a href="profile.html"><img src="assets/icons/profile.svg" /></a>
-            </li>
-            <li class="tab-bar__link">
-              <a href="form.html"><img src="assets/icons/compose.svg" /></a>
-            </li>
-          </ul>
+              src="assets/img/monkey-lime.svg"
+              alt="Logo with the image of a monkey"
+            />
+          </button>
+          <li class="tab-bar__link">
+            <a href="profile.html"><img src="assets/icons/profile.svg" /></a>
+          </li>
+          <li class="tab-bar__link">
+            <a href="form.html"><img src="assets/icons/compose.svg" /></a>
+          </li>
+        </ul>
         </nav>
       </footer>
   </body>
