@@ -73,7 +73,7 @@ hyper-chirp/
 | --- | --- | --- |
 | Anette Essel | [@doublealarm](https://github.com/doublealarm) | Search page, like feature, error messages, username pop-up and profile page, bug fixes, code review and merging |
 | Alma Zanjanian | [@Alma-fed](https://github.com/Alma-fed) | Design, HTML, CSS, fetching and rendering the feed, form page layout and styling, anonymous checkbox, responsive footer |
-| NAME | [@dairodeji-sketch](https://github.com/dairodeji-sketch) | Post form and submit logic |
+| Ayodeji Dairo | [@dairodeji-sketch](https://github.com/dairodeji-sketch) | Post form and submit logic |
 | Parisa Gheisari | [@paruxi](https://github.com/paruxi) | Design, HTML, CSS, fetching and rendering the feed, post card and feed styling, header and sidebar layout, loading states |
 
 
