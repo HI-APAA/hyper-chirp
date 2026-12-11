@@ -151,48 +151,53 @@ document.querySelectorAll(".error-card__close").forEach((button) => {
 function renderCard(chirp) {
   const { author_name, content, likes, id, tag } = chirp
   const div = document.createElement("div")
-  div.classList.add(
-    "chirp",
-    "post-card",
-    "post-card__content",
-    "post-card__name-row",
-  )
+  div.classList.add("chirp", "post-card")
   const header = document.createElement("div")
   header.classList.add("post-card__header")
 
   const profileImage = document.createElement("img")
   profileImage.src = "assets/img/avatar-default.svg"
   profileImage.alt = "Profile picture"
-  profileImage.classList.add = ("profile-image", ".post-card__skeleton-avatar")
-  div.appendChild(profileImage)
+  profileImage.classList.add("avatar", "avatar--placeholder")
+
+  const author = document.createElement("div")
+  author.classList.add("post-card__author")
+
+  const nameRow = document.createElement("div")
+  nameRow.classList.add("post-card__name-row")
 
   const name = document.createElement("h3")
   name.classList.add("post-card__name")
   name.textContent = author_name
 
-  header.appendChild(name, profileImage)
+  nameRow.appendChild(name)
+  author.appendChild(nameRow)
+  header.append(profileImage, author)
   div.appendChild(header)
+
+  const cardContent = document.createElement("div")
+  cardContent.classList.add("post-card__content")
 
   const text = document.createElement("p")
   text.classList.add("post-card__text")
   text.textContent = content
-  div.appendChild(text)
-  const chirpTag = document.createElement("tag")
+  cardContent.appendChild(text)
+
+  const chirpTag = document.createElement("span")
   chirpTag.textContent = tag
-  console.log(tag)
   if (tag != null) {
     chirpTag.classList.add("tag")
   }
 
-  div.appendChild(chirpTag)
+  cardContent.appendChild(chirpTag)
 
   const divider = document.createElement("hr")
   divider.classList.add("divider")
-  div.appendChild(divider)
+  cardContent.appendChild(divider)
 
   const postActions = document.createElement("div")
   postActions.classList.add("post-actions")
-  div.appendChild(postActions)
+  cardContent.appendChild(postActions)
 
   const likeButton = document.createElement("button")
   likeButton.dataset.id = id
@@ -219,6 +224,8 @@ function renderCard(chirp) {
   rechirpIcon.alt = "rechirp"
 
   postActions.appendChild(rechirpIcon)
+
+  div.appendChild(cardContent)
 
   return div
 }
