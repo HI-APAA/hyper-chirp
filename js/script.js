@@ -11,6 +11,8 @@ const postError = document.querySelector("#post-error")
 const submitButton = form?.querySelectorAll(".submit-button") ?? []
 const nameInput = document.querySelectorAll('.name-input');
 
+// Submit a post
+
 async function postChirp(payload) {
   postError?.classList.add("is-hidden")
   try {
@@ -55,6 +57,8 @@ form?.addEventListener("submit", (event) => {
   postChirp(payload)
 })
 
+// Fetch posts
+
 async function fetchChirps() {
   try {
     const response = await fetch(url())
@@ -75,6 +79,12 @@ async function fetchChirps() {
     loading(false)
   }
 }
+
+if (chirpsContainer && !searchForm) {
+  fetchChirps()
+}
+
+// Search posts
 
 async function searchChirps(searchTerm) {
   const term = searchTerm.trim()
@@ -116,6 +126,14 @@ async function searchChirps(searchTerm) {
   }
 }
 
+searchForm?.addEventListener("submit", (event) => {
+  event.preventDefault()
+  const formData = new FormData(searchForm)
+  searchChirps(String(formData.get("search") || ""))
+})
+
+// Display and close errors
+
 function displayErrorCard(errorCard, title, message) {
   errorCard.querySelector(".error-card__title").textContent = title
   errorCard.querySelector(".error-card__message").textContent = message
@@ -128,11 +146,7 @@ document.querySelectorAll(".error-card__close").forEach((button) => {
   })
 })
 
-searchForm?.addEventListener("submit", (event) => {
-  event.preventDefault()
-  const formData = new FormData(searchForm)
-  searchChirps(String(formData.get("search") || ""))
-})
+// Render posts
 
 function renderCard(chirp) {
   const { author_name, content, likes, id, tag } = chirp
@@ -209,6 +223,8 @@ function renderCard(chirp) {
   return div
 }
 
+// Like posts
+
 function renderLikes() {
   const likedPosts = JSON.parse(localStorage.getItem("liked-posts") || "{}")
 
@@ -257,6 +273,8 @@ async function likePost(id, like) {
   }
 }
 
+// Loading state
+
 function loading(state) {
   if (feedErrorRetryButton) {
     feedErrorRetryButton.disabled = state
@@ -278,6 +296,8 @@ function loading(state) {
       : `<img src="assets/img/monkey-lime.svg"/>`
   }
 }
+
+// Handle events
 
 function handleClick() {
   loading(true)
@@ -356,6 +376,4 @@ function hideWelcomePopUp(username) {
 hideWelcomePopUp(JSON.parse(localStorage.getItem('username')));
 
 
-if (chirpsContainer && !searchForm) {
-  fetchChirps()
-}
+
